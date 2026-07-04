@@ -1,6 +1,8 @@
 import Navbar from "./components/Navbar";
-import { useState } from "react";
 import ProfileModal from "./components/ProfileModal";
+import PokemonList from "./components/PokemonList";
+
+import { useState } from "react";
 
 function App() {
   const menuItems = [
@@ -9,7 +11,8 @@ function App() {
     { label: "Servicios", href: "/servicios" },
     { label: "Contacto", href: "/contacto" },
   ];
-const [isProfileOpen, setIsProfileOpen] = useState(false);
+
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   const user = {
     name: "Juan Pérez",
@@ -17,20 +20,22 @@ const [isProfileOpen, setIsProfileOpen] = useState(false);
     role: "Administrador",
     avatar: "https://i.pravatar.cc/300",
   };
+
   return (
     <>
-      <Navbar   logo="Mi Empresa"
-  items={menuItems}
-  onProfileClick={() => setIsProfileOpen(true)}
-  />
-      
+      <Navbar
+        logo="Mi Empresa"
+        items={menuItems}
+        onProfileClick={() => setIsProfileOpen(true)}
+      />
 
       <ProfileModal
         isOpen={isProfileOpen}
         onClose={() => setIsProfileOpen(false)}
         user={user}
       />
-   
+
+      <PokemonList />
     </>
   );
 }
